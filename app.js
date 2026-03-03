@@ -11,9 +11,7 @@ document.body.addEventListener("mousemove", (e) => {
       Math.atan2(
         e.clientY - (rect.top + rect.height / 2),
         e.clientX - (rect.left + rect.width / 2),
-      ) *
-        RAD_TO_DEG +
-      90;
+      ) * RAD_TO_DEG;
 
     eye.rotation = eye.rotation || 0;
     eye.rotation += normalizeAngle(targetDeg - eye.rotation);
