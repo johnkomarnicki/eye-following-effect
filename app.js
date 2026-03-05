@@ -1,4 +1,4 @@
-const RAD_TO_DEG = 180 / Math.PI;
+const radianToDeg = 180 / Math.PI;
 
 const normalizeAngle = (angle) => ((((angle + 180) % 360) + 360) % 360) - 180;
 
@@ -11,10 +11,12 @@ document.body.addEventListener("mousemove", (e) => {
       Math.atan2(
         e.clientY - (rect.top + rect.height / 2),
         e.clientX - (rect.left + rect.width / 2),
-      ) * RAD_TO_DEG;
+      ) * radianToDeg;
 
-    eye.rotation = eye.rotation || 0;
-    eye.rotation += normalizeAngle(targetDeg - eye.rotation);
-    eye.style.transform = `rotate(${eye.rotation}deg)`;
+    const currentRotation = eye.rotation || 0;
+    const newRotation =
+      currentRotation + normalizeAngle(targetDeg - currentRotation);
+    eye.rotation = newRotation;
+    eye.style.transform = `rotate(${newRotation}deg)`;
   });
 });
